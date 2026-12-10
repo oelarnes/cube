@@ -36,6 +36,11 @@ ${=PY} unique.py < $CACHE_DIR/all_cards.txt > $CACHE_DIR/card_list.txt
 ${=PY} create_cube_csv.py < $CACHE_DIR/card_list.txt > $CACHE_DIR/card_reference_tmp.csv
 ${=PY} unique.py < $CACHE_DIR/card_reference_tmp.csv > $CACHE_DIR/card_reference.csv
 
+if [ "$CUBE_ENV" = 'joel' ]; then
+    echo "Updating Google Sheet"
+    ${=PY} sheet_update.py
+fi
+
 echo "Cleaning up..."
 
 rm -f $CACHE_DIR/all_cards.txt

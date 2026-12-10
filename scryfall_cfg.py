@@ -93,6 +93,9 @@ OVERRIDES = {
         "Cecil, Dark Knight": {
             "color_identity": "B"
         },
+        "Etali, Primal Conqueror": {
+            "color_identity": "R"
+        },
         "Ral, Monsoon Mage": {
             "color_identity": "R"
         },

@@ -49,7 +49,7 @@ class Card():
         # take some attributes from the front face including name
         if len(self.card_faces) > 0:
             front = dict(self.card_faces[0])
-            if self.layout in ('transform', 'flip', 'adventure'):
+            if self.layout in ('transform', 'flip', 'adventure', 'modal_dfc', 'prepare'):
                 self.__dict__['name'] = front['name']
             front.update(self.__dict__)
             self.__dict__ = front

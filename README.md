@@ -4,6 +4,11 @@ Set up the environment:
 
 >$ pdm install
 
+One-time setup for the Google Sheet push (skip if already done): create a Google Cloud
+service account with the Sheets and Drive APIs enabled, download its JSON key to
+`~/.config/cube/service-account.json`, put the sheet's ID in `~/.config/cube/sheet_id`, and share the target sheet with the service
+account's email as an Editor.
+
 Then run
 
 >$ ./prepare_cube_uploads.zsh
@@ -12,15 +17,11 @@ or
 
 >$ ./prepare_cube_uploads.zsh [CUBE_ENV]
 
-where CUBE_ENV is configured in cube_config.json
+where CUBE_ENV is configured in cube_config.json.
 
-Use this library to specify reference cubetutor lists for a given environment,
-then fetch those lists and create pipe-delimited exports
-
-ref_lists.csv and card_reference.csv
-
-to be pasted into the cube management sheets tool. Additional cards can be
-maintained in the card_reference sheet by means of cubes_raw.txt and always_include.txt.
-
-cube_raw.txt can be pasted from the Decks and/or Lists sheet.
-always_include.txt is to be maintained manually. Cards may be removed after they appear on a list.
+This downloads each configured reference cube from CubeCobra, refreshes the local
+Scryfall cache, and generates `ref_lists.csv` and `card_reference.csv` under the
+env's cache directory. For the `joel` env, it then pushes both directly into the
+Cube Management Google Sheet (`Card Reference` and `Lists` tabs) and writes a fresh
+`Update Log` tab summarizing the most recent meaningful change on each reference
+cube. See `sheet_update.py` and `cube_changelog.py`.
