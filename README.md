@@ -20,7 +20,7 @@ or
 where CUBE_ENV is configured in cube_config.json.
 
 This downloads each configured reference cube from CubeCobra, refreshes the local
-Scryfall cache, and generates `ref_lists.csv` and `card_reference.csv` under the
+Scryfall cache (spells' shared copy, via `spells scryfall`), and generates `ref_lists.csv` and `card_reference.csv` under the
 env's cache directory. For the `joel` env, it then pushes both directly into the
 Cube Management Google Sheet (`Card Reference` and `Lists` tabs) and writes a fresh
 `Update Log` tab summarizing the most recent meaningful change on each reference

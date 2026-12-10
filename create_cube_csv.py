@@ -6,22 +6,20 @@
 import sys
 import logging
 
-from scryfall import Scryfall
+from scryfall import get_cards
 
 logging.basicConfig(filename='cube_csv.log',level=logging.WARNING)
 
-scryfall = Scryfall()
-seen_names = set()
-
+entries = []
 for line in sys.stdin:
     split = line.strip('\n').split('|')
     card_name = split[0].strip()
     if not card_name:
         continue
+    entries.append((card_name, split[1] if len(split) >= 2 else None))
 
-    set_code = split[1] if len(split) >= 2 else None
-    card = scryfall.get_card(card_name, set=set_code)
-
+seen_names = set()
+for card in get_cards(entries):
     # multiple input names (e.g. reskins, flavor names) can resolve to the
     # same card; only emit each once
     if card.name in seen_names:

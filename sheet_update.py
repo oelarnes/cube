@@ -17,8 +17,9 @@ import os
 
 import gspread
 
-from cube_changelog import build_id_to_name, latest_meaningful_change
+from cube_changelog import latest_meaningful_change
 from cube_lists import get_cube_name
+import scryfall
 
 KEY_PATH = os.path.expanduser('~/.config/cube/service-account.json')
 SHEET_ID_PATH = os.path.expanduser('~/.config/cube/sheet_id')
@@ -91,9 +92,7 @@ def main():
     # --- Update Log: run timestamp + latest meaningful change per reference cube ---
     with open('cube_config.json') as f:
         cube_ids = json.load(f)['joel']['lists']
-    with open('cache/scryfall_cards.json') as f:
-        scryfall_cards = json.load(f)
-    id_to_name = build_id_to_name(scryfall_cards)
+    id_to_name = scryfall.id_to_name()
 
     log_rows = [['Cube Reference Update', datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), '']]
     log_rows.append(['Cube', 'Last Change', 'Summary'])

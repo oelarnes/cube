@@ -13,7 +13,7 @@ CACHE_DIR=$(jq -r .$CUBE_ENV.cache_dir < cube_config.json)
 PY="pdm run python"
 
 echo "Refreshing local Scryfall cache"
-${=PY} scryfall_cache.py
+pdm run spells scryfall
 
 rm -f $CACHE_DIR/lists/*
 echo "Downloading and generating reference list sheet"

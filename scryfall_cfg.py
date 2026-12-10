@@ -141,6 +141,10 @@ OVERRIDES = {
     }
 }
 
+# sets whose printing a cube takes over every other, such as Mana Crypt's
+# book promo
+PREFERRED_SETS = ['PHPR']
+
 COLOR_NAME_MAP = {
     "W":    "White",
     "U":    "Blue",

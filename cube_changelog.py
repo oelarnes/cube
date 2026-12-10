@@ -21,10 +21,6 @@ MAX_HISTORY_CHECKS = 8
 MAX_NAMES_SHOWN = 3
 
 
-def build_id_to_name(scryfall_cards):
-    return {c['id']: c['name'] for c in scryfall_cards if 'id' in c}
-
-
 def _card_name(card_obj, id_to_name):
     return card_obj.get('name') or id_to_name.get(card_obj.get('cardID'), '(unknown card)')
 

@@ -5,7 +5,7 @@ import json
 from datetime import date
 
 from cube_lists import download_cube_list, get_cube_name
-from scryfall import Scryfall
+from scryfall import get_cards
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 ENV = sys.argv[1] if len(sys.argv) > 1 else 'joel'
@@ -34,7 +34,6 @@ def cube_name(cube_id, date_str):
 def main():
     lists = []
     date_str = date.today().strftime('%d%b%y')
-    scryfall_client = Scryfall()
 
     for cube_id in LISTS:
         try:
@@ -48,7 +47,7 @@ def main():
 
             logging.info(f'{cube_id} downloaded')
 
-            names = [scryfall_client.get_card(line.strip()).name for line in lines]
+            names = [card.name for card in get_cards([line.strip() for line in lines])]
             unique_names = list(dict.fromkeys(names))
             unique_names.insert(0, cube_name(cube_id, date_str))
             lists.append(unique_names)
