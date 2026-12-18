@@ -87,8 +87,14 @@ OVERRIDES = {
         "Ajani, Nacatl Pariah": {
             "color_identity": "W"
         },
-        "Grist, the Hunger Tide": {
+        "Grist, Voracious Larva": {
             "color_identity": "G"
+        },
+        "Cecil, Dark Knight": {
+            "color_identity": "B"
+        },
+        "Etali, Primal Conqueror": {
+            "color_identity": "R"
         },
         "Ral, Monsoon Mage": {
             "color_identity": "R"
@@ -104,6 +110,9 @@ OVERRIDES = {
         },
         "Urborg, Tomb of Yawgmoth": {
             "color_identity": "B"
+        },
+        "Yavimaya, Cradle of Growth": {
+            "color_identity": "G"
         },
         "Never // Return": {
             "cmc": 3
@@ -131,6 +140,10 @@ OVERRIDES = {
         "Lim-Dul's Vault": "Lim-Dûl's Vault"
     }
 }
+
+# sets whose printing a cube takes over every other, such as Mana Crypt's
+# book promo
+PREFERRED_SETS = ['PHPR']
 
 COLOR_NAME_MAP = {
     "W":    "White",
